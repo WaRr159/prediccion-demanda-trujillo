@@ -1,0 +1,253 @@
+SET
+SET
+═══════════════════════════════════════════════════════════════════════
+  DICCIONARIO DE DATOS — generado desde el catálogo de PostgreSQL
+═══════════════════════════════════════════════════════════════════════
+
+        tabla        | n  |          campo          |          tipo_dato          | longitud |     restriccion      |                                                                              descripcion                                                                              
+---------------------+----+-------------------------+-----------------------------+----------+----------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ alerta              |  1 | id_alerta               | BIGINT                      | —        | PK, NOT NULL         | Identificador de la alerta.
+ alerta              |  2 | id_prediccion           | BIGINT                      | —        | FK, NOT NULL         | Predicción sobre la que se detectó la alerta.
+ alerta              |  3 | tipo_alerta             | CHARACTER VARYING           | 30       | NOT NULL             | Tipo: alta demanda (RF-16), baja demanda (RF-17) o disponibilidad insuficiente (RF-18).
+ alerta              |  4 | valor_evaluado          | NUMERIC                     | 8,2      | NOT NULL             | Valor que activó la alerta, conservado para auditoría.
+ alerta              |  5 | id_parametro_regla      | INTEGER                     | —        | FK, NOT NULL         | Umbral vigente con el que se evaluó. Permite reinterpretar alertas antiguas tras una recalibración.
+ alerta              |  6 | estado_alerta           | CHARACTER VARYING           | 20       | NOT NULL             | Estado: activa, atendida o vencida.
+ alerta              |  7 | timestamp_deteccion     | TIMESTAMP WITHOUT TIME ZONE | —        | NOT NULL             | Momento de detección de la alerta.
+ decision            |  1 | id_decision             | BIGINT                      | —        | PK, NOT NULL         | Identificador de la decisión.
+ decision            |  2 | id_recomendacion        | BIGINT                      | —        | FK, UNIQUE, NOT NULL | Recomendación sobre la que se decidió. La unicidad impide registrar dos decisiones para la misma recomendación.
+ decision            |  3 | id_usuario              | INTEGER                     | —        | FK, NOT NULL         | Usuario que registró la decisión.
+ decision            |  4 | clasificacion           | CHARACTER VARYING           | 20       | NOT NULL             | Clasificación exigida por RF-26: aceptada, ajustada o descartada.
+ decision            |  5 | comentario              | CHARACTER VARYING           | 500      |                      | Comentario opcional del coordinador, previsto en RF-27.
+ decision            |  6 | timestamp_registro      | TIMESTAMP WITHOUT TIME ZONE | —        | NOT NULL             | Momento del registro de la decisión.
+ dim_agencia         |  1 | id_agencia              | INTEGER                     | —        | PK, NOT NULL         | Identificador único de la agencia.
+ dim_agencia         |  2 | cod_agencia             | CHARACTER VARYING           | 10       | UNIQUE, NOT NULL     | Código de la agencia en el sistema de venta de boletos.
+ dim_agencia         |  3 | nombre_agencia          | CHARACTER VARYING           | 80       | NOT NULL             | Denominación de la agencia y terminal.
+ dim_agencia         |  4 | ciudad                  | CHARACTER VARYING           | 60       | NOT NULL             | Ciudad donde se ubica la agencia.
+ dim_agencia         |  5 | es_piloto               | BOOLEAN                     | —        | NOT NULL             | Indica si la agencia forma parte del alcance del piloto. Verdadero solo para Trujillo.
+ dim_franja_horaria  |  1 | id_franja               | INTEGER                     | —        | PK, NOT NULL         | Identificador de la franja horaria.
+ dim_franja_horaria  |  2 | hora_inicio             | TIME WITHOUT TIME ZONE      | —        | UNIQUE, NOT NULL     | Hora de inicio de la franja.
+ dim_franja_horaria  |  3 | hora_fin                | TIME WITHOUT TIME ZONE      | —        | UNIQUE, NOT NULL     | Hora de fin de la franja.
+ dim_franja_horaria  |  4 | etiqueta_franja         | CHARACTER VARYING           | 20       | NOT NULL             | Denominación legible de la franja para el tablero, por ejemplo «06:30–07:30».
+ dim_franja_horaria  |  5 | en_ventana_operativa    | BOOLEAN                     | —        | NOT NULL             | Indica si la franja pertenece a la ventana de 06:30 a 22:30 establecida en RN-04. Las franjas fuera de la ventana no reciben predicción.
+ dim_ruta            |  1 | id_ruta                 | INTEGER                     | —        | PK, NOT NULL         | Identificador único de la ruta.
+ dim_ruta            |  2 | cod_ruta                | CHARACTER VARYING           | 20       | UNIQUE, NOT NULL     | Código de la ruta en el sistema de venta de boletos.
+ dim_ruta            |  3 | ciudad_origen           | CHARACTER VARYING           | 60       | NOT NULL             | Ciudad de origen de la ruta.
+ dim_ruta            |  4 | ciudad_destino          | CHARACTER VARYING           | 60       | NOT NULL             | Ciudad de destino de la ruta.
+ dim_ruta            |  5 | meses_historial         | SMALLINT                    | —        | NOT NULL             | Meses de historial disponible para la ruta, calculado en la ingesta.
+ dim_ruta            |  6 | elegible_modelo         | BOOLEAN                     | —        | NOT NULL             | Verdadero cuando meses_historial ≥ 24 y la ruta está activa. Aplica la exclusión de RN-12.
+ dim_ruta            |  7 | activa                  | BOOLEAN                     | —        | NOT NULL             | Indica si la ruta tiene salidas programadas vigentes.
+ dim_servicio        |  1 | id_servicio             | INTEGER                     | —        | PK, NOT NULL         | Identificador único del servicio.
+ dim_servicio        |  2 | cod_servicio            | CHARACTER VARYING           | 20       | UNIQUE, NOT NULL     | Código del servicio en el sistema de venta de boletos.
+ dim_servicio        |  3 | categoria_servicio      | CHARACTER VARYING           | 40       | NOT NULL             | Categoría comercial del servicio, que condiciona su capacidad.
+ dim_servicio        |  4 | capacidad_asientos      | SMALLINT                    | —        | NOT NULL             | Número total de asientos del servicio. Denominador de ocupacion_pct.
+ dim_tiempo          |  1 | id_fecha                | INTEGER                     | —        | PK, NOT NULL         | Clave de fecha en formato AAAAMMDD.
+ dim_tiempo          |  2 | fecha                   | DATE                        | —        | UNIQUE, NOT NULL     | Fecha calendario.
+ dim_tiempo          |  3 | anio                    | SMALLINT                    | —        | NOT NULL             | Año, usado para particionar consultas de largo alcance.
+ dim_tiempo          |  4 | mes                     | SMALLINT                    | —        | NOT NULL             | Mes del año, variable de estacionalidad.
+ dim_tiempo          |  5 | dia_semana              | SMALLINT                    | —        | NOT NULL             | Día de la semana. Es la variable de mayor peso en el modelo baseline definido en RF-06.
+ dim_tiempo          |  6 | es_fin_semana           | BOOLEAN                     | —        | NOT NULL             | Indica sábado o domingo.
+ dim_tiempo          |  7 | es_feriado              | BOOLEAN                     | —        | NOT NULL             | Feriado nacional. Variable de eventos incorporada como respuesta al riesgo R2 del Acta.
+ dim_tiempo          |  8 | es_vacacion_escolar     | BOOLEAN                     | —        | NOT NULL             | Periodo de vacaciones escolares, que altera el patrón de demanda.
+ dim_tramo           |  1 | id_tramo                | INTEGER                     | —        | PK, NOT NULL         | Identificador único del tramo.
+ dim_tramo           |  2 | id_ruta                 | INTEGER                     | —        | FK, UNIQUE, NOT NULL | Ruta a la que pertenece el tramo.
+ dim_tramo           |  3 | orden_tramo             | SMALLINT                    | —        | UNIQUE, NOT NULL     | Posición del tramo dentro del recorrido de la ruta.
+ dim_tramo           |  4 | terminal_origen         | CHARACTER VARYING           | 80       | NOT NULL             | Terminal donde inicia el tramo.
+ dim_tramo           |  5 | terminal_destino        | CHARACTER VARYING           | 80       | NOT NULL             | Terminal donde finaliza el tramo.
+ dim_tramo           |  6 | km_tramo                | NUMERIC                     | 7,2      |                      | Distancia del tramo en kilómetros. Opcional; no interviene en la predicción.
+ dim_usuario         |  1 | id_usuario              | INTEGER                     | —        | PK, NOT NULL         | Identificador único del usuario.
+ dim_usuario         |  2 | usuario_acceso          | CHARACTER VARYING           | 50       | UNIQUE, NOT NULL     | Identificador de acceso del usuario.
+ dim_usuario         |  3 | nombre_completo         | CHARACTER VARYING           | 120      | NOT NULL             | Nombre del usuario interno.
+ dim_usuario         |  4 | perfil                  | CHARACTER VARYING           | 40       | NOT NULL             | Perfil del usuario: coordinador de ruta, jefatura de agencia, responsable de datos e IA o gerencia de operaciones. Sustenta el control de acceso por roles de RNF-03.
+ dim_usuario         |  5 | activo                  | BOOLEAN                     | —        | NOT NULL             | Indica si el usuario mantiene acceso vigente.
+ ejecucion_carga     |  1 | id_ejecucion_carga      | BIGINT                      | —        | PK, NOT NULL         | Identificador de la ejecución de carga.
+ ejecucion_carga     |  2 | fecha_hora_inicio       | TIMESTAMP WITHOUT TIME ZONE | —        | NOT NULL             | Inicio del proceso de carga.
+ ejecucion_carga     |  3 | fecha_hora_fin          | TIMESTAMP WITHOUT TIME ZONE | —        |                      | Fin del proceso. Nulo mientras la carga está en ejecución.
+ ejecucion_carga     |  4 | estado                  | CHARACTER VARYING           | 20       | NOT NULL             | Estado: en ejecución, exitosa, parcial o fallida.
+ ejecucion_carga     |  5 | origen_datos            | CHARACTER VARYING           | 60       | NOT NULL             | Fuente de la carga: sistema de venta de boletos o fuente de calendario.
+ ejecucion_carga     |  6 | registros_leidos        | INTEGER                     | —        | NOT NULL             | Registros leídos del origen.
+ ejecucion_carga     |  7 | registros_cargados      | INTEGER                     | —        | NOT NULL             | Registros incorporados a la base analítica.
+ ejecucion_carga     |  8 | registros_rechazados    | INTEGER                     | —        | NOT NULL             | Registros rechazados. Debe coincidir con el conteo en RECHAZO_CARGA.
+ factor_prediccion   |  1 | id_factor               | BIGINT                      | —        | PK, NOT NULL         | Identificador del factor.
+ factor_prediccion   |  2 | id_prediccion           | BIGINT                      | —        | FK, UNIQUE, NOT NULL | Predicción que el factor explica.
+ factor_prediccion   |  3 | nombre_factor           | CHARACTER VARYING           | 60       | NOT NULL             | Nombre legible del factor, por ejemplo día de la semana o feriado próximo.
+ factor_prediccion   |  4 | contribucion            | NUMERIC                     | 8,4      | NOT NULL             | Magnitud de la contribución del factor a la predicción.
+ factor_prediccion   |  5 | orden_contribucion      | SMALLINT                    | —        | UNIQUE, NOT NULL     | Posición del factor al ordenarlos por contribución, conforme a RF-15.
+ hecho_salida_tramo  |  1 | id_salida_tramo         | BIGINT                      | —        | PK, NOT NULL         | Identificador único del hecho.
+ hecho_salida_tramo  |  2 | id_agencia              | INTEGER                     | —        | FK, NOT NULL         | Agencia desde cuya perspectiva se analiza la salida.
+ hecho_salida_tramo  |  3 | id_fecha                | INTEGER                     | —        | FK, UNIQUE, NOT NULL | Fecha de la salida.
+ hecho_salida_tramo  |  4 | id_franja               | INTEGER                     | —        | FK, NOT NULL         | Franja horaria en la que se ubica la salida.
+ hecho_salida_tramo  |  5 | id_ruta                 | INTEGER                     | —        | FK, NOT NULL         | Ruta de la salida.
+ hecho_salida_tramo  |  6 | id_tramo                | INTEGER                     | —        | FK, UNIQUE, NOT NULL | Tramo específico. Junto con los anteriores define el grano de RN-03.
+ hecho_salida_tramo  |  7 | id_servicio             | INTEGER                     | —        | FK, UNIQUE, NOT NULL | Servicio que cubre la salida.
+ hecho_salida_tramo  |  8 | hora_salida_programada  | TIME WITHOUT TIME ZONE      | —        | UNIQUE, NOT NULL     | Hora exacta de salida programada. Junto con la fecha y el servicio determina la unicidad de la salida física según RN-09.
+ hecho_salida_tramo  |  9 | cod_agencia_origen      | CHARACTER VARYING           | 10       | NOT NULL             | Agencia donde el servicio inició su recorrido. Difiere de id_agencia en los servicios de paso.
+ hecho_salida_tramo  | 10 | es_servicio_paso        | BOOLEAN                     | —        | NOT NULL             | Verdadero cuando el servicio se originó en una agencia distinta de la del piloto. Aplica la restricción de RN-05 sobre las recomendaciones.
+ hecho_salida_tramo  | 11 | asientos_disponibles    | SMALLINT                    | —        | NOT NULL             | Asientos realmente disponibles para comercializar en este tramo. Insumo de la alerta de disponibilidad insuficiente de RF-18.
+ hecho_salida_tramo  | 12 | boletos_vendidos        | SMALLINT                    | —        | NOT NULL             | Boletos vendidos para este tramo. Es la variable objetivo del modelo.
+ hecho_salida_tramo  | 13 | ocupacion_pct           | NUMERIC                     | 5,2      | NOT NULL             | Porcentaje de ocupación del tramo. Base de los umbrales de RN-06 y RN-08.
+ hecho_salida_tramo  | 14 | flag_demanda_censurada  | BOOLEAN                     | —        | NOT NULL             | Verdadero cuando ocupacion_pct ≥ 95, conforme a RN-08. Marca los registros en que la venta subestima la demanda real.
+ hecho_salida_tramo  | 15 | id_ejecucion_carga      | BIGINT                      | —        | FK, NOT NULL         | Carga que incorporó el registro. Sustenta el linaje exigido por RNF-13.
+ metrica_modelo      |  1 | id_metrica              | INTEGER                     | —        | PK, NOT NULL         | Identificador del registro de métrica.
+ metrica_modelo      |  2 | id_version_modelo       | INTEGER                     | —        | FK, UNIQUE, NOT NULL | Versión del modelo evaluada.
+ metrica_modelo      |  3 | nombre_metrica          | CHARACTER VARYING           | 20       | UNIQUE, NOT NULL     | Nombre de la métrica: MAE, RMSE, MAPE o WAPE, conforme a RF-08.
+ metrica_modelo      |  4 | valor_metrica           | NUMERIC                     | 12,4     |                      | Valor obtenido. Admite nulo lógico cuando la métrica es indefinida, como el MAPE ante demanda cero.
+ metrica_modelo      |  5 | tipo_conjunto           | CHARACTER VARYING           | 20       | UNIQUE, NOT NULL     | Conjunto sobre el que se calculó: entrenamiento, validación o prueba.
+ monitoreo_desempeno |  1 | id_monitoreo            | BIGINT                      | —        | PK, NOT NULL         | Identificador del registro de monitoreo.
+ monitoreo_desempeno |  2 | id_version_modelo       | INTEGER                     | —        | FK, UNIQUE, NOT NULL | Versión del modelo monitoreada.
+ monitoreo_desempeno |  3 | id_fecha                | INTEGER                     | —        | FK, UNIQUE, NOT NULL | Fecha del corte de monitoreo.
+ monitoreo_desempeno |  4 | error_observado         | NUMERIC                     | 12,4     | NOT NULL             | Error medido en operación.
+ monitoreo_desempeno |  5 | error_validacion        | NUMERIC                     | 12,4     | NOT NULL             | Error obtenido en validación, usado como referencia.
+ monitoreo_desempeno |  6 | ratio_deriva            | NUMERIC                     | 8,4      | NOT NULL             | Cociente entre el error observado y el de validación. Base de la detección de degradación de RF-30.
+ monitoreo_desempeno |  7 | senal_degradacion       | BOOLEAN                     | —        | NOT NULL             | Verdadero cuando el ratio supera el umbral definido. Activa la solicitud de evaluación de reentrenamiento.
+ parametro_regla     |  1 | id_parametro_regla      | INTEGER                     | —        | PK, NOT NULL         | Identificador del parámetro.
+ parametro_regla     |  2 | cod_regla               | CHARACTER VARYING           | 10       | NOT NULL             | Regla de negocio a la que corresponde: RN-06, RN-07, RN-08, RN-10 o RN-12.
+ parametro_regla     |  3 | nombre_parametro        | CHARACTER VARYING           | 60       | NOT NULL             | Nombre del parámetro, por ejemplo umbral de baja demanda.
+ parametro_regla     |  4 | valor_parametro         | NUMERIC                     | 10,4     | NOT NULL             | Valor vigente. Los valores iniciales son los fijados en el SRS: 45 % para RN-06, 125 % para RN-07, 95 % para RN-08, 7 días para RN-10 y 24 meses para RN-12.
+ parametro_regla     |  5 | vigente_desde           | TIMESTAMP WITHOUT TIME ZONE | —        | NOT NULL             | Inicio de vigencia del valor.
+ parametro_regla     |  6 | vigente_hasta           | TIMESTAMP WITHOUT TIME ZONE | —        |                      | Fin de vigencia. Nulo para el valor vigente. El historial permite reinterpretar alertas antiguas.
+ prediccion          |  1 | id_prediccion           | BIGINT                      | —        | PK, NOT NULL         | Identificador único de la predicción.
+ prediccion          |  2 | id_version_modelo       | INTEGER                     | —        | FK, NOT NULL         | Modelo que generó la predicción. Requisito de RNF-08.
+ prediccion          |  3 | id_fecha                | INTEGER                     | —        | FK, NOT NULL         | Fecha predicha.
+ prediccion          |  4 | id_franja               | INTEGER                     | —        | FK, NOT NULL         | Franja horaria predicha.
+ prediccion          |  5 | id_tramo                | INTEGER                     | —        | FK, NOT NULL         | Tramo predicho.
+ prediccion          |  6 | id_servicio             | INTEGER                     | —        | FK, NOT NULL         | Servicio al que corresponde la predicción.
+ prediccion          |  7 | demanda_predicha        | NUMERIC                     | 8,2      | NOT NULL             | Demanda estimada de pasajeros para el tramo y la franja.
+ prediccion          |  8 | ic_inferior             | NUMERIC                     | 8,2      | NOT NULL             | Límite inferior del intervalo de confianza, exigido por RF-14.
+ prediccion          |  9 | ic_superior             | NUMERIC                     | 8,2      | NOT NULL             | Límite superior del intervalo de confianza.
+ prediccion          | 10 | dias_horizonte          | SMALLINT                    | —        | NOT NULL             | Días de anticipación de la predicción. La restricción aplica el límite de RN-10.
+ prediccion          | 11 | timestamp_generacion    | TIMESTAMP WITHOUT TIME ZONE | —        | NOT NULL             | Momento de generación, que el tablero debe mostrar según RNF-10 y RF-11.
+ rechazo_carga       |  1 | id_rechazo              | BIGINT                      | —        | PK, NOT NULL         | Identificador del rechazo.
+ rechazo_carga       |  2 | id_ejecucion_carga      | BIGINT                      | —        | FK, NOT NULL         | Ejecución en la que se produjo el rechazo.
+ rechazo_carga       |  3 | etapa_pipeline          | CHARACTER VARYING           | 30       | NOT NULL             | Etapa que rechazó el registro: validación, limpieza, deduplicación o carga.
+ rechazo_carga       |  4 | motivo_rechazo          | CHARACTER VARYING           | 200      | NOT NULL             | Causa del rechazo, conforme a RF-02 y RF-03.
+ rechazo_carga       |  5 | registro_origen         | CHARACTER VARYING           | 500      |                      | Representación del registro rechazado, sin datos personales identificables.
+ recomendacion       |  1 | id_recomendacion        | BIGINT                      | —        | PK, NOT NULL         | Identificador de la recomendación.
+ recomendacion       |  2 | id_alerta               | BIGINT                      | —        | FK, UNIQUE, NOT NULL | Alerta que originó la recomendación.
+ recomendacion       |  3 | texto_recomendacion     | CHARACTER VARYING           | 500      | NOT NULL             | Contenido informativo de la recomendación, conforme a RF-19 y RN-01.
+ recomendacion       |  4 | es_accionable           | BOOLEAN                     | —        | NOT NULL             | Falso cuando la salida corresponde a un servicio de paso no reprogramable por la agencia, según RN-05 y RF-20.
+ recomendacion       |  5 | timestamp_generacion    | TIMESTAMP WITHOUT TIME ZONE | —        | NOT NULL             | Momento de generación de la recomendación.
+ version_dataset     |  1 | id_version_dataset      | INTEGER                     | —        | PK, NOT NULL         | Identificador de la versión del conjunto de datos.
+ version_dataset     |  2 | etiqueta_version        | CHARACTER VARYING           | 30       | UNIQUE, NOT NULL     | Etiqueta legible de la versión.
+ version_dataset     |  3 | fecha_generacion        | TIMESTAMP WITHOUT TIME ZONE | —        | NOT NULL             | Momento en que se consolidó el conjunto.
+ version_dataset     |  4 | rango_historial_ini     | DATE                        | —        | NOT NULL             | Fecha inicial del historial incluido.
+ version_dataset     |  5 | rango_historial_fin     | DATE                        | —        | NOT NULL             | Fecha final del historial incluido.
+ version_dataset     |  6 | num_registros           | INTEGER                     | —        | NOT NULL             | Cantidad de registros que componen el conjunto.
+ version_dataset     |  7 | hash_contenido          | CHARACTER VARYING           | 64       | NOT NULL             | Huella del contenido, que permite verificar que el conjunto no fue alterado.
+ version_modelo      |  1 | id_version_modelo       | INTEGER                     | —        | PK, NOT NULL         | Identificador de la versión del modelo.
+ version_modelo      |  2 | id_version_dataset      | INTEGER                     | —        | FK, NOT NULL         | Conjunto de datos con el que se entrenó. Cierra la cadena de reproducibilidad de RNF-08.
+ version_modelo      |  3 | etiqueta_version        | CHARACTER VARYING           | 30       | UNIQUE, NOT NULL     | Etiqueta legible de la versión del modelo.
+ version_modelo      |  4 | nombre_algoritmo        | CHARACTER VARYING           | 60       | NOT NULL             | Algoritmo empleado. Permite la comparación homogénea que exige RF-08.
+ version_modelo      |  5 | es_baseline             | BOOLEAN                     | —        | NOT NULL             | Indica si la versión corresponde al modelo baseline de RF-06.
+ version_modelo      |  6 | supera_baseline         | BOOLEAN                     | —        |                      | Indica si el candidato demostró mejora medible frente al baseline. Nulo mientras no se evalúe.
+ version_modelo      |  7 | estado_operacion        | CHARACTER VARYING           | 20       | NOT NULL             | Estado de la versión: en entrenamiento, evaluada, en producción o retirada.
+ version_modelo      |  8 | fecha_entrenamiento     | TIMESTAMP WITHOUT TIME ZONE | —        | NOT NULL             | Momento en que concluyó el entrenamiento.
+ version_modelo      |  9 | justificacion_seleccion | CHARACTER VARYING           | 500      |                      | Justificación documentada de la selección, exigida por RF-09.
+(136 rows)
+
+
+── Restricciones CHECK declaradas ─────────────────────────────────────
+        tabla        |                  restriccion                  |                                                                                                             definicion                                                                                                             
+---------------------+-----------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ alerta              | ck_alerta_estado                              | CHECK (((estado_alerta)::text = ANY ((ARRAY['activa'::character varying, 'atendida'::character varying, 'vencida'::character varying])::text[])))
+ alerta              | ck_alerta_tipo                                | CHECK (((tipo_alerta)::text = ANY ((ARRAY['alta demanda'::character varying, 'baja demanda'::character varying, 'disponibilidad insuficiente'::character varying])::text[])))
+ decision            | ck_decision_clasif                            | CHECK (((clasificacion)::text = ANY ((ARRAY['aceptada'::character varying, 'ajustada'::character varying, 'descartada'::character varying])::text[])))
+ dim_franja_horaria  | ck_franja_orden                               | CHECK ((hora_fin > hora_inicio))
+ dim_ruta            | ck_ruta_distinta                              | CHECK (((ciudad_origen)::text <> (ciudad_destino)::text))
+ dim_ruta            | dim_ruta_meses_historial_check                | CHECK ((meses_historial >= 0))
+ dim_servicio        | dim_servicio_capacidad_asientos_check         | CHECK ((capacidad_asientos > 0))
+ dim_tiempo          | ck_tiempo_id_coherente                        | CHECK ((id_fecha = ((((EXTRACT(year FROM fecha))::integer * 10000) + ((EXTRACT(month FROM fecha))::integer * 100)) + (EXTRACT(day FROM fecha))::integer)))
+ dim_tiempo          | dim_tiempo_dia_semana_check                   | CHECK (((dia_semana >= 1) AND (dia_semana <= 7)))
+ dim_tiempo          | dim_tiempo_mes_check                          | CHECK (((mes >= 1) AND (mes <= 12)))
+ dim_tramo           | dim_tramo_km_tramo_check                      | CHECK (((km_tramo IS NULL) OR (km_tramo > (0)::numeric)))
+ dim_tramo           | dim_tramo_orden_tramo_check                   | CHECK ((orden_tramo >= 1))
+ dim_usuario         | ck_usuario_perfil                             | CHECK (((perfil)::text = ANY ((ARRAY['coordinador de ruta'::character varying, 'jefatura de agencia'::character varying, 'responsable de datos e IA'::character varying, 'gerencia de operaciones'::character varying])::text[])))
+ ejecucion_carga     | ck_carga_cuadre                               | CHECK (((registros_cargados + registros_rechazados) <= registros_leidos))
+ ejecucion_carga     | ck_carga_estado                               | CHECK (((estado)::text = ANY ((ARRAY['en ejecucion'::character varying, 'exitosa'::character varying, 'parcial'::character varying, 'fallida'::character varying])::text[])))
+ ejecucion_carga     | ck_carga_fin                                  | CHECK (((fecha_hora_fin IS NULL) OR (fecha_hora_fin >= fecha_hora_inicio)))
+ ejecucion_carga     | ejecucion_carga_registros_cargados_check      | CHECK ((registros_cargados >= 0))
+ ejecucion_carga     | ejecucion_carga_registros_leidos_check        | CHECK ((registros_leidos >= 0))
+ ejecucion_carga     | ejecucion_carga_registros_rechazados_check    | CHECK ((registros_rechazados >= 0))
+ factor_prediccion   | factor_prediccion_orden_contribucion_check    | CHECK ((orden_contribucion >= 1))
+ hecho_salida_tramo  | hecho_salida_tramo_asientos_disponibles_check | CHECK ((asientos_disponibles >= 0))
+ hecho_salida_tramo  | hecho_salida_tramo_boletos_vendidos_check     | CHECK ((boletos_vendidos >= 0))
+ hecho_salida_tramo  | hecho_salida_tramo_ocupacion_pct_check        | CHECK (((ocupacion_pct >= (0)::numeric) AND (ocupacion_pct <= (100)::numeric)))
+ metrica_modelo      | ck_metrica_conjunto                           | CHECK (((tipo_conjunto)::text = ANY ((ARRAY['entrenamiento'::character varying, 'validacion'::character varying, 'prueba'::character varying])::text[])))
+ metrica_modelo      | ck_metrica_nombre                             | CHECK (((nombre_metrica)::text = ANY ((ARRAY['MAE'::character varying, 'RMSE'::character varying, 'MAPE'::character varying, 'WAPE'::character varying])::text[])))
+ monitoreo_desempeno | monitoreo_desempeno_error_observado_check     | CHECK ((error_observado >= (0)::numeric))
+ monitoreo_desempeno | monitoreo_desempeno_error_validacion_check    | CHECK ((error_validacion > (0)::numeric))
+ parametro_regla     | ck_param_vigencia                             | CHECK (((vigente_hasta IS NULL) OR (vigente_hasta > vigente_desde)))
+ prediccion          | ck_pred_ic                                    | CHECK ((ic_superior >= ic_inferior))
+ prediccion          | ck_pred_ic_cont                               | CHECK (((demanda_predicha >= ic_inferior) AND (demanda_predicha <= ic_superior)))
+ prediccion          | prediccion_demanda_predicha_check             | CHECK ((demanda_predicha >= (0)::numeric))
+ prediccion          | prediccion_dias_horizonte_check               | CHECK (((dias_horizonte >= 1) AND (dias_horizonte <= 7)))
+ rechazo_carga       | ck_rechazo_etapa                              | CHECK (((etapa_pipeline)::text = ANY ((ARRAY['validacion'::character varying, 'limpieza'::character varying, 'deduplicacion'::character varying, 'carga'::character varying])::text[])))
+ version_dataset     | ck_dataset_rango                              | CHECK ((rango_historial_fin >= rango_historial_ini))
+ version_dataset     | version_dataset_num_registros_check           | CHECK ((num_registros >= 0))
+ version_modelo      | ck_modelo_estado                              | CHECK (((estado_operacion)::text = ANY ((ARRAY['en entrenamiento'::character varying, 'evaluada'::character varying, 'en produccion'::character varying, 'retirada'::character varying])::text[])))
+ version_modelo      | ck_modelo_rn11                                | CHECK ((((estado_operacion)::text <> 'en produccion'::text) OR (es_baseline = true) OR (supera_baseline = true)))
+(37 rows)
+
+
+── Índices ────────────────────────────────────────────────────────────
+        tabla        |                indice                |                                                                       definicion                                                                       
+---------------------+--------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ alerta              | alerta_pkey                          | CREATE UNIQUE INDEX alerta_pkey ON cds.alerta USING btree (id_alerta)
+ alerta              | ix_alerta_bandeja                    | CREATE INDEX ix_alerta_bandeja ON cds.alerta USING btree (estado_alerta, timestamp_deteccion DESC)
+ decision            | decision_id_recomendacion_key        | CREATE UNIQUE INDEX decision_id_recomendacion_key ON cds.decision USING btree (id_recomendacion)
+ decision            | decision_pkey                        | CREATE UNIQUE INDEX decision_pkey ON cds.decision USING btree (id_decision)
+ decision            | ix_decision_semana                   | CREATE INDEX ix_decision_semana ON cds.decision USING btree (timestamp_registro)
+ dim_agencia         | dim_agencia_cod_agencia_key          | CREATE UNIQUE INDEX dim_agencia_cod_agencia_key ON cds.dim_agencia USING btree (cod_agencia)
+ dim_agencia         | dim_agencia_pkey                     | CREATE UNIQUE INDEX dim_agencia_pkey ON cds.dim_agencia USING btree (id_agencia)
+ dim_franja_horaria  | dim_franja_horaria_pkey              | CREATE UNIQUE INDEX dim_franja_horaria_pkey ON cds.dim_franja_horaria USING btree (id_franja)
+ dim_franja_horaria  | uq_franja_rango                      | CREATE UNIQUE INDEX uq_franja_rango ON cds.dim_franja_horaria USING btree (hora_inicio, hora_fin)
+ dim_ruta            | dim_ruta_cod_ruta_key                | CREATE UNIQUE INDEX dim_ruta_cod_ruta_key ON cds.dim_ruta USING btree (cod_ruta)
+ dim_ruta            | dim_ruta_pkey                        | CREATE UNIQUE INDEX dim_ruta_pkey ON cds.dim_ruta USING btree (id_ruta)
+ dim_servicio        | dim_servicio_cod_servicio_key        | CREATE UNIQUE INDEX dim_servicio_cod_servicio_key ON cds.dim_servicio USING btree (cod_servicio)
+ dim_servicio        | dim_servicio_pkey                    | CREATE UNIQUE INDEX dim_servicio_pkey ON cds.dim_servicio USING btree (id_servicio)
+ dim_tiempo          | dim_tiempo_fecha_key                 | CREATE UNIQUE INDEX dim_tiempo_fecha_key ON cds.dim_tiempo USING btree (fecha)
+ dim_tiempo          | dim_tiempo_pkey                      | CREATE UNIQUE INDEX dim_tiempo_pkey ON cds.dim_tiempo USING btree (id_fecha)
+ dim_tramo           | dim_tramo_pkey                       | CREATE UNIQUE INDEX dim_tramo_pkey ON cds.dim_tramo USING btree (id_tramo)
+ dim_tramo           | uq_tramo_orden                       | CREATE UNIQUE INDEX uq_tramo_orden ON cds.dim_tramo USING btree (id_ruta, orden_tramo)
+ dim_usuario         | dim_usuario_pkey                     | CREATE UNIQUE INDEX dim_usuario_pkey ON cds.dim_usuario USING btree (id_usuario)
+ dim_usuario         | dim_usuario_usuario_acceso_key       | CREATE UNIQUE INDEX dim_usuario_usuario_acceso_key ON cds.dim_usuario USING btree (usuario_acceso)
+ ejecucion_carga     | ejecucion_carga_pkey                 | CREATE UNIQUE INDEX ejecucion_carga_pkey ON cds.ejecucion_carga USING btree (id_ejecucion_carga)
+ factor_prediccion   | factor_prediccion_pkey               | CREATE UNIQUE INDEX factor_prediccion_pkey ON cds.factor_prediccion USING btree (id_factor)
+ factor_prediccion   | uq_factor_orden                      | CREATE UNIQUE INDEX uq_factor_orden ON cds.factor_prediccion USING btree (id_prediccion, orden_contribucion)
+ hecho_salida_tramo  | hecho_salida_tramo_pkey              | CREATE UNIQUE INDEX hecho_salida_tramo_pkey ON cds.hecho_salida_tramo USING btree (id_salida_tramo)
+ hecho_salida_tramo  | ix_hecho_censurada                   | CREATE INDEX ix_hecho_censurada ON cds.hecho_salida_tramo USING btree (id_tramo, id_franja) WHERE flag_demanda_censurada
+ hecho_salida_tramo  | ix_hecho_consulta_tablero            | CREATE INDEX ix_hecho_consulta_tablero ON cds.hecho_salida_tramo USING btree (id_fecha, id_tramo, id_servicio)
+ hecho_salida_tramo  | ix_hecho_ruta_fecha                  | CREATE INDEX ix_hecho_ruta_fecha ON cds.hecho_salida_tramo USING btree (id_ruta, id_fecha)
+ hecho_salida_tramo  | uq_salida_fisica                     | CREATE UNIQUE INDEX uq_salida_fisica ON cds.hecho_salida_tramo USING btree (id_fecha, hora_salida_programada, id_servicio, id_tramo)
+ metrica_modelo      | metrica_modelo_pkey                  | CREATE UNIQUE INDEX metrica_modelo_pkey ON cds.metrica_modelo USING btree (id_metrica)
+ metrica_modelo      | uq_metrica                           | CREATE UNIQUE INDEX uq_metrica ON cds.metrica_modelo USING btree (id_version_modelo, nombre_metrica, tipo_conjunto)
+ monitoreo_desempeno | monitoreo_desempeno_pkey             | CREATE UNIQUE INDEX monitoreo_desempeno_pkey ON cds.monitoreo_desempeno USING btree (id_monitoreo)
+ monitoreo_desempeno | uq_monitoreo                         | CREATE UNIQUE INDEX uq_monitoreo ON cds.monitoreo_desempeno USING btree (id_version_modelo, id_fecha)
+ parametro_regla     | parametro_regla_pkey                 | CREATE UNIQUE INDEX parametro_regla_pkey ON cds.parametro_regla USING btree (id_parametro_regla)
+ parametro_regla     | uq_param_vigente                     | CREATE UNIQUE INDEX uq_param_vigente ON cds.parametro_regla USING btree (cod_regla, nombre_parametro) WHERE (vigente_hasta IS NULL)
+ prediccion          | ix_prediccion_modelo                 | CREATE INDEX ix_prediccion_modelo ON cds.prediccion USING btree (id_version_modelo)
+ prediccion          | ix_prediccion_vigente                | CREATE INDEX ix_prediccion_vigente ON cds.prediccion USING btree (id_fecha, id_franja, id_tramo)
+ prediccion          | prediccion_pkey                      | CREATE UNIQUE INDEX prediccion_pkey ON cds.prediccion USING btree (id_prediccion)
+ rechazo_carga       | rechazo_carga_pkey                   | CREATE UNIQUE INDEX rechazo_carga_pkey ON cds.rechazo_carga USING btree (id_rechazo)
+ recomendacion       | recomendacion_pkey                   | CREATE UNIQUE INDEX recomendacion_pkey ON cds.recomendacion USING btree (id_recomendacion)
+ recomendacion       | uq_recomendacion_alerta              | CREATE UNIQUE INDEX uq_recomendacion_alerta ON cds.recomendacion USING btree (id_alerta)
+ version_dataset     | version_dataset_etiqueta_version_key | CREATE UNIQUE INDEX version_dataset_etiqueta_version_key ON cds.version_dataset USING btree (etiqueta_version)
+ version_dataset     | version_dataset_pkey                 | CREATE UNIQUE INDEX version_dataset_pkey ON cds.version_dataset USING btree (id_version_dataset)
+ version_modelo      | uq_modelo_baseline                   | CREATE UNIQUE INDEX uq_modelo_baseline ON cds.version_modelo USING btree (es_baseline) WHERE (es_baseline = true)
+ version_modelo      | uq_modelo_produccion                 | CREATE UNIQUE INDEX uq_modelo_produccion ON cds.version_modelo USING btree (estado_operacion) WHERE ((estado_operacion)::text = 'en produccion'::text)
+ version_modelo      | version_modelo_etiqueta_version_key  | CREATE UNIQUE INDEX version_modelo_etiqueta_version_key ON cds.version_modelo USING btree (etiqueta_version)
+ version_modelo      | version_modelo_pkey                  | CREATE UNIQUE INDEX version_modelo_pkey ON cds.version_modelo USING btree (id_version_modelo)
+(45 rows)
+
+
+── Resumen ────────────────────────────────────────────────────────────
+ tablas | campos | claves_foraneas | restricciones_check | indices | vistas | disparadores 
+--------+--------+-----------------+---------------------+---------+--------+--------------
+     20 |    248 |              24 |                  37 |      45 |     11 |           15
+(1 row)
+
+
+── Campos sin documentar (deben ser 0 para cumplir RNF-13) ────────────
+ tabla | campo 
+-------+-------
+(0 rows)
+

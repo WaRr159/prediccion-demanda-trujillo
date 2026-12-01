@@ -1,0 +1,14 @@
+# Contrasenas locales: nunca al repositorio (usar credenciales.ejemplo.ps1 como plantilla)
+credenciales.local.ps1
+
+# Dependencias y compilados que se regeneran con instalar.ps1
+node_modules/
+target/
+dist/
+__pycache__/
+.pytest_cache/
+
+# Registros y respaldos locales
+analitica/logs/
+_respaldo/
+*.log

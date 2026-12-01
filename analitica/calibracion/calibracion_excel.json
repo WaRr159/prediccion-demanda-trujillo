@@ -1,0 +1,1669 @@
+{
+ "fuente": "ec9a3f32-CruzDelSur_Trujillo_9-15oct2026.xlsx",
+ "fecha_consulta": "2026-10-09",
+ "advertencia": "Las plantillas salen de una foto de 7 días de salidas futuras. Las ventas finales NO se observan: el generador las simula.",
+ "servicios": {
+  "SUI": {
+   "nombre": "Suite",
+   "capacidad_estimada": 51,
+   "precio_min": 45.0,
+   "precio_max": 140.0
+  },
+  "CSU": {
+   "nombre": "Confort Suite",
+   "capacidad_estimada": 43,
+   "precio_min": 140.0,
+   "precio_max": 150.0
+  },
+  "CON": {
+   "nombre": "Confort",
+   "capacidad_estimada": 17,
+   "precio_min": 180.0,
+   "precio_max": 180.0
+  },
+  "EVO": {
+   "nombre": "Evolution",
+   "capacidad_estimada": 62,
+   "precio_min": 35.0,
+   "precio_max": 103.0
+  }
+ },
+ "plantillas_por_dia_semana": {
+  "1": [
+   {
+    "hora": "02:10",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 47,
+    "escalas": 1,
+    "precio": 100.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 46,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 41,
+    "escalas": 2,
+    "precio": 90.0
+   },
+   {
+    "hora": "06:55",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-PIU"
+    ],
+    "cap_venta": 46,
+    "escalas": 3,
+    "precio": 90.0
+   },
+   {
+    "hora": "07:30",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 58,
+    "escalas": 2,
+    "precio": 50.0
+   },
+   {
+    "hora": "12:30",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 60,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "12:30",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 54,
+    "escalas": 3,
+    "precio": 90.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 51,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 46,
+    "escalas": 2,
+    "precio": 135.0
+   },
+   {
+    "hora": "19:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 28,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 61,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 59,
+    "escalas": 2,
+    "precio": 100.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 60,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 46,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 41,
+    "escalas": 2,
+    "precio": 135.0
+   },
+   {
+    "hora": "20:30",
+    "servicio": "CON",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 14,
+    "escalas": 2,
+    "precio": 180.0
+   },
+   {
+    "hora": "21:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 47,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "21:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 46,
+    "escalas": 2,
+    "precio": 135.0
+   },
+   {
+    "hora": "21:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 29,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "22:00",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 37,
+    "escalas": 1,
+    "precio": 95.0
+   },
+   {
+    "hora": "22:55",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 48,
+    "escalas": 1,
+    "precio": 100.0
+   },
+   {
+    "hora": "23:45",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 55,
+    "escalas": 1,
+    "precio": 95.0
+   }
+  ],
+  "2": [
+   {
+    "hora": "02:25",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 55,
+    "escalas": 1,
+    "precio": 100.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 60,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 58,
+    "escalas": 3,
+    "precio": 90.0
+   },
+   {
+    "hora": "06:55",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-PIU"
+    ],
+    "cap_venta": 54,
+    "escalas": 3,
+    "precio": 80.0
+   },
+   {
+    "hora": "07:40",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 60,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "12:30",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-CHI",
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 60,
+    "escalas": 3,
+    "precio": 35.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 49,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 45,
+    "escalas": 2,
+    "precio": 135.0
+   },
+   {
+    "hora": "19:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 35,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI",
+     "TRU-LIM"
+    ],
+    "cap_venta": 59,
+    "escalas": 2,
+    "precio": 35.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 62,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI",
+     "TRU-LIM"
+    ],
+    "cap_venta": 51,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:30",
+    "servicio": "CON",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 17,
+    "escalas": 2,
+    "precio": 180.0
+   },
+   {
+    "hora": "21:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI",
+     "TRU-LIM"
+    ],
+    "cap_venta": 51,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "21:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 24,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "22:00",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 56,
+    "escalas": 1,
+    "precio": 95.0
+   },
+   {
+    "hora": "22:55",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 50,
+    "escalas": 1,
+    "precio": 100.0
+   },
+   {
+    "hora": "23:45",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 58,
+    "escalas": 1,
+    "precio": 95.0
+   }
+  ],
+  "3": [
+   {
+    "hora": "02:25",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 59,
+    "escalas": 1,
+    "precio": 100.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 60,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 52,
+    "escalas": 3,
+    "precio": 90.0
+   },
+   {
+    "hora": "06:55",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-PIU"
+    ],
+    "cap_venta": 54,
+    "escalas": 3,
+    "precio": 80.0
+   },
+   {
+    "hora": "07:40",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 43,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "12:30",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 56,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "12:30",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 55,
+    "escalas": 3,
+    "precio": 90.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 51,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 45,
+    "escalas": 2,
+    "precio": 135.0
+   },
+   {
+    "hora": "19:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 37,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI",
+     "TRU-LIM"
+    ],
+    "cap_venta": 62,
+    "escalas": 1,
+    "precio": 35.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 62,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 51,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 49,
+    "escalas": 2,
+    "precio": 135.0
+   },
+   {
+    "hora": "20:30",
+    "servicio": "CON",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 15,
+    "escalas": 2,
+    "precio": 180.0
+   },
+   {
+    "hora": "21:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI",
+     "TRU-LIM"
+    ],
+    "cap_venta": 51,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "21:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 43,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "22:00",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 56,
+    "escalas": 1,
+    "precio": 95.0
+   },
+   {
+    "hora": "22:55",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 53,
+    "escalas": 1,
+    "precio": 100.0
+   },
+   {
+    "hora": "23:45",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 48,
+    "escalas": 1,
+    "precio": 95.0
+   }
+  ],
+  "4": [
+   {
+    "hora": "02:25",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 57,
+    "escalas": 0,
+    "precio": 100.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 58,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 54,
+    "escalas": 2,
+    "precio": 90.0
+   },
+   {
+    "hora": "07:00",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-PIU"
+    ],
+    "cap_venta": 56,
+    "escalas": 3,
+    "precio": 80.0
+   },
+   {
+    "hora": "07:40",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 60,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "12:30",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 57,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "12:30",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 55,
+    "escalas": 2,
+    "precio": 90.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 50,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 40,
+    "escalas": 2,
+    "precio": 135.0
+   },
+   {
+    "hora": "19:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 26,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 62,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 60,
+    "escalas": 2,
+    "precio": 100.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 62,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 51,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 35,
+    "escalas": 2,
+    "precio": 135.0
+   },
+   {
+    "hora": "20:30",
+    "servicio": "CON",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 13,
+    "escalas": 2,
+    "precio": 180.0
+   },
+   {
+    "hora": "21:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI",
+     "TRU-LIM"
+    ],
+    "cap_venta": 51,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "21:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 23,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "22:00",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 56,
+    "escalas": 1,
+    "precio": 95.0
+   },
+   {
+    "hora": "22:55",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 40,
+    "escalas": 1,
+    "precio": 100.0
+   },
+   {
+    "hora": "23:45",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 61,
+    "escalas": 1,
+    "precio": 95.0
+   }
+  ],
+  "5": [
+   {
+    "hora": "02:10",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 47,
+    "escalas": 1,
+    "precio": 100.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 46,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 41,
+    "escalas": 2,
+    "precio": 90.0
+   },
+   {
+    "hora": "06:55",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-PIU"
+    ],
+    "cap_venta": 46,
+    "escalas": 3,
+    "precio": 90.0
+   },
+   {
+    "hora": "07:30",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 58,
+    "escalas": 2,
+    "precio": 50.0
+   },
+   {
+    "hora": "12:30",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 60,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "12:30",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 54,
+    "escalas": 3,
+    "precio": 90.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 51,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 46,
+    "escalas": 2,
+    "precio": 135.0
+   },
+   {
+    "hora": "19:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 28,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 61,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 59,
+    "escalas": 2,
+    "precio": 100.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 60,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 46,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 41,
+    "escalas": 2,
+    "precio": 135.0
+   },
+   {
+    "hora": "20:30",
+    "servicio": "CON",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 14,
+    "escalas": 2,
+    "precio": 180.0
+   },
+   {
+    "hora": "21:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 47,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "21:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 46,
+    "escalas": 2,
+    "precio": 135.0
+   },
+   {
+    "hora": "21:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 29,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "22:00",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 37,
+    "escalas": 1,
+    "precio": 95.0
+   },
+   {
+    "hora": "22:55",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 48,
+    "escalas": 1,
+    "precio": 100.0
+   },
+   {
+    "hora": "23:45",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 55,
+    "escalas": 1,
+    "precio": 95.0
+   }
+  ],
+  "6": [
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 41,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 34,
+    "escalas": 3,
+    "precio": 90.0
+   },
+   {
+    "hora": "07:20",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-PIU"
+    ],
+    "cap_venta": 30,
+    "escalas": 3,
+    "precio": 85.0
+   },
+   {
+    "hora": "07:40",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 29,
+    "escalas": 2,
+    "precio": 55.0
+   },
+   {
+    "hora": "19:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 11,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 51,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 49,
+    "escalas": 1,
+    "precio": 100.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 60,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 47,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 36,
+    "escalas": 1,
+    "precio": 135.0
+   },
+   {
+    "hora": "20:30",
+    "servicio": "CON",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 10,
+    "escalas": 1,
+    "precio": 180.0
+   },
+   {
+    "hora": "21:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 38,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "21:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 36,
+    "escalas": 1,
+    "precio": 135.0
+   },
+   {
+    "hora": "21:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 40,
+    "escalas": 2,
+    "precio": 140.0
+   },
+   {
+    "hora": "22:00",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 21,
+    "escalas": 0,
+    "precio": 95.0
+   },
+   {
+    "hora": "22:55",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 27,
+    "escalas": 0,
+    "precio": 100.0
+   },
+   {
+    "hora": "23:45",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 48,
+    "escalas": 0,
+    "precio": 95.0
+   }
+  ],
+  "7": [
+   {
+    "hora": "02:25",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 46,
+    "escalas": 0,
+    "precio": 100.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 18,
+    "escalas": 0,
+    "precio": 38.0
+   },
+   {
+    "hora": "05:00",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 11,
+    "escalas": 2,
+    "precio": 93.0
+   },
+   {
+    "hora": "07:00",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-PIU"
+    ],
+    "cap_venta": 33,
+    "escalas": 3,
+    "precio": 80.0
+   },
+   {
+    "hora": "07:40",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 52,
+    "escalas": 2,
+    "precio": 45.0
+   },
+   {
+    "hora": "12:30",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 48,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "12:30",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-HUC",
+     "TRU-LIM"
+    ],
+    "cap_venta": 20,
+    "escalas": 2,
+    "precio": 90.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 28,
+    "escalas": 0,
+    "precio": 50.0
+   },
+   {
+    "hora": "19:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 11,
+    "escalas": 1,
+    "precio": 140.0
+   },
+   {
+    "hora": "19:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 5,
+    "escalas": 1,
+    "precio": 150.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 38,
+    "escalas": 0,
+    "precio": 35.0
+   },
+   {
+    "hora": "19:45",
+    "servicio": "EVO",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 28,
+    "escalas": 1,
+    "precio": 100.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "EVO",
+    "origen": "LIM",
+    "rutas": [
+     "TRU-CHE",
+     "TRU-CHY",
+     "TRU-PAC"
+    ],
+    "cap_venta": 44,
+    "escalas": 2,
+    "precio": 55.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 51,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "20:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 37,
+    "escalas": 1,
+    "precio": 135.0
+   },
+   {
+    "hora": "20:30",
+    "servicio": "CON",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 7,
+    "escalas": 1,
+    "precio": 180.0
+   },
+   {
+    "hora": "21:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-CHI"
+    ],
+    "cap_venta": 45,
+    "escalas": 0,
+    "precio": 45.0
+   },
+   {
+    "hora": "21:00",
+    "servicio": "SUI",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 41,
+    "escalas": 1,
+    "precio": 135.0
+   },
+   {
+    "hora": "21:30",
+    "servicio": "CSU",
+    "origen": "TRU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 10,
+    "escalas": 1,
+    "precio": 140.0
+   },
+   {
+    "hora": "22:00",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 40,
+    "escalas": 0,
+    "precio": 95.0
+   },
+   {
+    "hora": "22:40",
+    "servicio": "EVO",
+    "origen": "PIU",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 34,
+    "escalas": 0,
+    "precio": 100.0
+   },
+   {
+    "hora": "23:45",
+    "servicio": "EVO",
+    "origen": "CHY",
+    "rutas": [
+     "TRU-LIM"
+    ],
+    "cap_venta": 42,
+    "escalas": 0,
+    "precio": 90.0
+   }
+  ]
+ },
+ "dia_observado": {
+  "1": "2026-10-12",
+  "2": "2026-10-13",
+  "3": "2026-10-14",
+  "4": "2026-10-15",
+  "5": "2026-10-12 (supuesto: se copia la del lunes)",
+  "6": "2026-10-10",
+  "7": "2026-10-11"
+ },
+ "rutas_sin_salidas": [
+  "TRU-HUA"
+ ]
+}

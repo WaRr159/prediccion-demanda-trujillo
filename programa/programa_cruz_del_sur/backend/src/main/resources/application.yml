@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: prediccion-demanda
+
+  datasource:
+    # El esquema cds ya viene en la ruta de busqueda de la base
+    # (01_esquema.sql fija search_path), por eso no hace falta currentSchema.
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:cruzdelsur}
+    username: ${DB_USER:cds_app}
+    # Nunca escribir la contrasena aqui: se pasa por variable de entorno.
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+
+  jackson:
+    default-property-inclusion: non_null
+
+springdoc:
+  swagger-ui:
+    # Swagger UI queda en http://localhost:8080/swagger
+    path: /swagger
+    # Mantiene la cookie de sesion entre llamadas tras /api/auth/login
+    with-credentials: true
+
+# RF-18: reentrenamiento a pedido desde el panel de administracion. El proceso
+# de modelado corre aparte (subsistema analitico por lotes); la API solo lo lanza.
+# Sin estas variables el boton informa que no esta configurado.
+cds:
+  reentrenamiento:
+    directorio: ${CDS_ANALITICA_MODELADO:}
+    # El ciclo completo (completar programacion de hoy + 7, carga, monitoreo y prediccion):
+    # con solo entrenar_y_predecir.py no habria salidas que predecir en los dias aun no capturados.
+    comando: ${CDS_REENTRENAR_COMANDO:py ciclo_diario.py}
+    clave-pipeline: ${CDS_PIPELINE_PASSWORD:}
+
+logging:
+  level:
+    pe.cruzdelsur: DEBUG

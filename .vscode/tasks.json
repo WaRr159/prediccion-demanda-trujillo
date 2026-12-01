@@ -1,0 +1,42 @@
+{
+  // Tareas de VS Code para levantar el sistema en las terminales integradas.
+  // Ctrl+Shift+B ejecuta "Iniciar sistema" (backend + tablero en paralelo).
+  // Para detener: en cada terminal, Ctrl+C, o el icono de la papelera.
+  // Las contrasenas se leen de credenciales.local.ps1 (ver credenciales.ejemplo.ps1).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend (Spring Boot)",
+      "type": "shell",
+      "command": ". '${workspaceFolder}\\credenciales.local.ps1'; $env:DB_PASSWORD = $CDS_CLAVE_APP; $env:CDS_PIPELINE_PASSWORD = $CDS_CLAVE_PIPELINE; mvn spring-boot:run",
+      "options": {
+        "cwd": "${workspaceFolder}/programa/programa_cruz_del_sur/backend",
+        "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] },
+        "env": {
+          "CDS_ANALITICA_MODELADO": "${workspaceFolder}\\analitica\\modelado"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "sistema", "reveal": "always" }
+    },
+    {
+      "label": "Tablero (Vite)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/programa/programa_cruz_del_sur/tablero"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "sistema", "reveal": "always" }
+    },
+    {
+      "label": "Iniciar sistema",
+      "dependsOn": ["Backend (Spring Boot)", "Tablero (Vite)"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

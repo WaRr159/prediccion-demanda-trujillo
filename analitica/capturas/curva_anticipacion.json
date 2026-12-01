@@ -1,0 +1,79 @@
+{
+ "generado": "2026-11-24 00:56",
+ "consultas": [
+  "2026-10-09",
+  "2026-10-20",
+  "2026-10-26",
+  "2026-11-10",
+  "2026-11-24"
+ ],
+ "ultima_consulta": "2026-11-24",
+ "observaciones": 853,
+ "observaciones_fiables": 325,
+ "salidas_distintas": 837,
+ "ocupacion_media_pct_por_dias": {
+  "0": 52.5,
+  "1": 34.6,
+  "2": 37.2,
+  "3": 34.0,
+  "4": 27.7,
+  "5": 28.6,
+  "6": 30.4,
+  "7": 21.7
+ },
+ "fraccion_vendida_por_dias": {
+  "0": 1.0,
+  "1": 0.659,
+  "2": 0.659,
+  "3": 0.648,
+  "4": 0.528,
+  "5": 0.528,
+  "6": 0.528,
+  "7": 0.414
+ },
+ "detalle": {
+  "1": {
+   "pares_misma_salida": 0,
+   "fraccion_pares": null,
+   "observaciones_transversales": 43,
+   "fraccion_transversal": 0.659
+  },
+  "2": {
+   "pares_misma_salida": 0,
+   "fraccion_pares": null,
+   "observaciones_transversales": 47,
+   "fraccion_transversal": 0.708
+  },
+  "3": {
+   "pares_misma_salida": 0,
+   "fraccion_pares": null,
+   "observaciones_transversales": 46,
+   "fraccion_transversal": 0.648
+  },
+  "4": {
+   "pares_misma_salida": 0,
+   "fraccion_pares": null,
+   "observaciones_transversales": 47,
+   "fraccion_transversal": 0.528
+  },
+  "5": {
+   "pares_misma_salida": 0,
+   "fraccion_pares": null,
+   "observaciones_transversales": 47,
+   "fraccion_transversal": 0.545
+  },
+  "6": {
+   "pares_misma_salida": 7,
+   "fraccion_pares": 0.6,
+   "observaciones_transversales": 47,
+   "fraccion_transversal": 0.578
+  },
+  "7": {
+   "pares_misma_salida": 0,
+   "fraccion_pares": null,
+   "observaciones_transversales": 9,
+   "fraccion_transversal": 0.414
+  }
+ },
+ "advertencia": "Estimada con pocas consultas (ver 'consultas'). La referencia (d=0) es la venta del mismo dia a la hora de la consulta, no la venta final: la proyeccion es un piso razonable, no un techo. Solo vale para buses que inician en Trujillo."
+}

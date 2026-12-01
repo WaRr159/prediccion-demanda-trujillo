@@ -1,0 +1,34 @@
+{
+  "semilla": 2026,
+  "desde": "2024-10-01",
+  "hasta": "2026-10-08",
+  "hechos_programados": 29313,
+  "hechos_por_ruta": {
+    "TRU-LIM": 18558,
+    "TRU-CHI": 4218,
+    "TRU-HUC": 1371,
+    "TRU-PIU": 738,
+    "TRU-CHE": 1476,
+    "TRU-CHY": 1476,
+    "TRU-PAC": 1476
+  },
+  "hechos_censurados_esperados": 1062,
+  "colisiones_omitidas": 0,
+  "conteos": {
+    "boletos_validos": 941874,
+    "limpieza_nombre": 28366,
+    "limpieza_correo": 18822,
+    "limpieza_telefono": 26858,
+    "dup_exacto": 380,
+    "duplicado": 380,
+    "rechazables": 3422,
+    "rech_sin_nombres": 444,
+    "rech_dni_7_digitos": 441,
+    "rech_servicio_desconocido": 427,
+    "rech_fecha_fuera_rango": 428,
+    "rech_ruta_desconocida": 422,
+    "rech_apellido_vacio": 422,
+    "rech_correo_sin_arroba": 439,
+    "rech_telefono_corto": 399
+  }
+}

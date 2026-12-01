@@ -1,0 +1,10 @@
+cod_ruta,orden_tramo,terminal_origen,terminal_destino
+TRU-LIM,1,Trujillo,Chimbote
+TRU-LIM,2,Chimbote,Lima
+TRU-CHI,1,Trujillo,Chimbote
+TRU-CHY,1,Trujillo,Chiclayo
+TRU-PIU,1,Trujillo,Piura
+TRU-PAC,1,Trujillo,Pacasmayo
+TRU-HUA,1,Trujillo,Huaraz
+TRU-HUC,1,Trujillo,Huacho
+TRU-CHE,1,Trujillo,Chepén
